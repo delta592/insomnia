@@ -14,12 +14,18 @@ jobs:
   semgrep:
     timeout-minutes: 5
     name: Semgrep SAST
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     permissions:
+      contents: read
       security-events: write
 
     if: (github.actor != 'dependabot[bot]')
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Kong/public-shared-actions/security-actions/semgrep@3fde0182f188f1cc12b5e84c34289d2e1d15e408 # slack-workflow-notification@5.0.2
+        with:
+          persist-credentials: false
+      # Last known-good Semgrep composite (docker-based 4.0.1). The Aug 1 bump to
+      # 3fde0182 was mislabeled as slack-workflow-notification@5.0.2 and failed to
+      # emit SARIF, which broke Code Scanning uploads for this fork.
+      - uses: Kong/public-shared-actions/security-actions/semgrep@a18abf762d6e2444bcbfd20de70451ea1e3bc1b1 # semgrep@4.0.1
