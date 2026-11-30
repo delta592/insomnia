@@ -28,4 +28,6 @@ jobs:
       # Last known-good Semgrep composite (docker-based 4.0.1). The Aug 1 bump to
       # 3fde0182 was mislabeled as slack-workflow-notification@5.0.2 and failed to
       # emit SARIF, which broke Code Scanning uploads for this fork.
-      - uses: Kong/public-shared-actions/security-actions/semgrep@a18abf762d6e2444bcbfd20de70451ea1e3bc1b1 # semgrep@4.0.1
+      # Pin comment must match the real git tag; Renovate cannot resolve digests for
+      # Kong's monorepo tags, so this action is also listed in renovate.json ignoreDeps.
+      - uses: Kong/public-shared-actions/security-actions/semgrep@a18abf762d6e2444bcbfd20de70451ea1e3bc1b1 # @security-actions/semgrep@4.0.1

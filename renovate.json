@@ -5,6 +5,7 @@
   ],
   "ignoreDeps": [
     "@kong/insomnia-plugin-ai",
-    "@kong/insomnia-plugin-external-vault"
+    "@kong/insomnia-plugin-external-vault",
+    "Kong/public-shared-actions"
   ]
 }
