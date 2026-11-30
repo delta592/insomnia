@@ -137,7 +137,7 @@ On `chore/dep-update-code-refactor` (and until merged), note these install/test 
 
 <https://releases.electronjs.org/>
 
-Bump the following together (Node **26.13.1**, npm **12.0.2** today):
+Bump the following together (Node **26.13.1**, npm **12.2.3** today):
 
 - `.nvmrc`
 - Root and workspace `package.json` `engines` (`node`, `npm`)
