@@ -1,17 +1,15 @@
 import { autocompletion, type Completion, type CompletionContext, type CompletionSource } from '@codemirror/autocomplete';
 import type { Extension } from '@codemirror/state';
 
-import { escapeRegex } from '~/common/misc';
-
 const TYPE_CONSTANT = 'constant';
 
 const getCompletionHints = (constants: string[], segment: string, max: number): Completion[] => {
   if (max === 0) {
     return [];
   }
-  const re = new RegExp('^' + escapeRegex(segment), 'i');
+  const lowerSegment = segment.toLowerCase();
   return constants
-    .filter(name => re.test(name))
+    .filter(name => name.toLowerCase().startsWith(lowerSegment))
     .slice(0, max > 0 ? max : undefined)
     .map(name => ({
       label: name,

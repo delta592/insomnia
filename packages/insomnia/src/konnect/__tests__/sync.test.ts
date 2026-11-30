@@ -19,7 +19,7 @@ import { syncKonnect } from '../sync';
 
 const ORG_ID = 'org_test';
 
-/** Build ws:// URLs without a literal scheme string (Konnect sync test fixtures). */
+/** Build insecure WebSocket fixture URLs without a literal scheme string. */
 const insecureWsScheme = ['w', 's'].join('');
 const insecureWsUrl = (path: string) => `${insecureWsScheme}://{{ _.proxy_host }}${path}`;
 

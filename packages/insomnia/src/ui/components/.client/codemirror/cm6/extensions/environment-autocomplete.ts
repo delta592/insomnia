@@ -3,7 +3,6 @@ import type { Extension } from '@codemirror/state';
 import { keymap } from '@codemirror/view';
 import { getPlatformKeyCombinations } from 'insomnia-data/common';
 
-import { escapeRegex } from '~/common/misc';
 import { getDefaultFill } from '~/common/templating/utils';
 
 import type { AutocompleteNamedItem, EnvironmentAutocompleteConfig } from '../types';
@@ -35,9 +34,9 @@ const getCompletionHints = (list: CompletionItem[], segment: string, type: strin
   if (max === 0) {
     return [];
   }
-  const re = new RegExp('^' + escapeRegex(segment), 'i');
+  const lowerSegment = segment.toLowerCase();
   return list
-    .filter(item => re.test(item.name))
+    .filter(item => item.name.toLowerCase().startsWith(lowerSegment))
     .slice(0, max > 0 ? max : undefined)
     .map(item => ({
       label: item.displayName || item.name,

@@ -82,8 +82,9 @@ export class GraphQLStringStream {
     let match: RegExpMatchArray | null = null;
 
     if (typeof pattern === 'string') {
-      const regex = new RegExp(pattern, caseFold ? 'i' : 'g');
-      match = regex.test(this.string.slice(this.pos, this.pos + pattern.length)) ? [pattern] : null;
+      const slice = this.string.slice(this.pos, this.pos + pattern.length);
+      const matched = caseFold ? slice.toLowerCase() === pattern.toLowerCase() : slice === pattern;
+      match = matched ? [pattern] : null;
       token = pattern;
     } else if (pattern instanceof RegExp) {
       match = this.string.slice(this.pos).match(pattern);
